@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — CVForge</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body data-page="login">
+  <main class="auth-shell">
+    <form class="card auth-card">
+      <a class="brand" href="/"><span class="brand-mark">CV</span> CVForge</a>
+      <h1>Sign in</h1>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Sign in</button>
+      <p id="authStatus" class="muted" role="status"></p>
+      <p><a href="/forgot-password">Forgot password</a> · <a href="/register">Create an account</a></p>
+      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
+    </form>
+  </main>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

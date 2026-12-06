@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "PUPPETEER_SKIP_DOWNLOAD=1 npm install --omit=dev",
+  "functions": {
+    "index.js": {
+      "maxDuration": 60,
+      "includeFiles": "{client/**,shared/**,node_modules/@sparticuz/chromium/bin/**}"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/* CVForge design tokens. Paper, forest, and terracotta — a print studio, not a generic purple SaaS kit. */
+:root {
+  --bg: #f3efe7;
+  --bg-elev: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e4dcd0;
+  --accent: #1b5e42;
+  --accent-ink: #f3fff8;
+  --warm: #9d4318;
+  --warm-ink: #fff8f4;
+  --gold: #8a6424;
+  --danger: #8e2424;
+  --ok: #1b6b45;
+  --shadow: 0 24px 50px rgba(48, 36, 16, 0.08);
+  --radius: 16px;
+  --font: "Outfit", "Segoe UI", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --focus: 0 0 0 3px rgba(27, 94, 66, 0.35);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #121410;
+  --bg-elev: #1c1f1a;
+  --ink: #f4efe6;
+  --muted: #c2baae;
+  --line: #31362d;
+  --accent: #9ee0bc;
+  --accent-ink: #102117;
+  --warm: #f0b089;
+  --warm-ink: #2a140c;
+  --gold: #e6c98a;
+  --danger: #ffb4ae;
+  --ok: #9ee0bc;
+  --shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  --focus: 0 0 0 3px rgba(158, 224, 188, 0.45);
+  color-scheme: dark;
+}

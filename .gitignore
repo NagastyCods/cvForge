@@ -1,0 +1,12 @@
+node_modules/
+.env
+logs/
+*.log
+server/uploads/photos/*
+!server/uploads/photos/.gitkeep
+.DS_Store
+Thumbs.db
+coverage/
+*.pdf
+.idea/
+.vscode/

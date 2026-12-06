@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — CVForge</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Inter:wght@400;600&family=Outfit:wght@400;600&family=Roboto:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/shared/templates/cv.css">
+  <script src="/js/theme-init.js"></script>
+  <style>
+    body { background: #e7e1d6; }
+    .public-bar { display: flex; justify-content: space-between; padding: 12px 16px; }
+    #publicRoot { display: flex; justify-content: center; padding-bottom: 40px; }
+    @media print { .public-bar { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <div class="public-bar">
+    <a class="brand" href="/"><span class="brand-mark">CV</span> CVForge</a>
+    <button class="btn small" id="printBtn" type="button">Print</button>
+  </div>
+  <main id="publicRoot"></main>
+  <script type="module" src="/js/public-cv.js"></script>
+</body>
+</html>

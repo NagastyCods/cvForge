@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVForge — ATS-friendly CVs with AI writing</title>
+  <meta name="description" content="Build a professional, ATS-friendly CV, switch templates without losing a word, and download a clean PDF or DOCX after checkout. Cards and mobile money via Paystack.">
+  <link rel="canonical" href="/">
+  <meta property="og:title" content="CVForge — ATS-friendly CVs with AI writing">
+  <meta property="og:description" content="Write, preview, and download a CV that a person and an applicant tracking system can both read.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/favicon.svg">
+  <meta name="theme-color" content="#1b5e42">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/shared/templates/cv.css">
+  <script src="/js/theme-init.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CVForge","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"49","priceCurrency":"GHS"},"description":"ATS-friendly CV builder with AI writing assistance."}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">CV</span> CVForge</a>
+    <button class="menu-btn" type="button" data-menu aria-label="Open menu">Menu</button>
+    <nav class="nav" aria-label="Primary">
+      <a href="#templates">Templates</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
+      <a href="/login">Sign in</a>
+      <a class="btn small" href="/register">Start free</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="kicker">Resumes for people and parsers</p>
+        <h1>A CV that stays readable after the upload.</h1>
+        <p class="lede">Write with a live A4 preview, switch among six templates without losing a line, and pay only when you want the clean PDF and Word file.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/register">Build your CV</a>
+          <a class="btn secondary" href="#how">See how it works</a>
+        </div>
+        <div class="trust-row">
+          <span>7-day money-back guarantee</span>
+          <span>Cards and mobile money</span>
+          <span>Text you can select, not a picture of a CV</span>
+        </div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-scale">
+          <article class="sheet cv-classic screen">
+            <header class="cv-head classic-head">
+              <div class="classic-id">
+                <h1>Ama Mensah</h1>
+                <p class="headline">Software Engineer</p>
+                <p class="links"><a href="#">LinkedIn</a> <span class="sep"> | </span> <a href="#">GitHub</a> <span class="sep"> | </span> <a href="#">Portfolio</a></p>
+              </div>
+              <dl class="classic-contact">
+                <div><dt>Email</dt><dd>ama.mensah@email.com</dd></div>
+                <div><dt>Mobile</dt><dd>+233 24 555 0142</dd></div>
+              </dl>
+            </header>
+            <section class="cv-sec"><h2>Experience</h2>
+              <div class="entry">
+                <div class="line"><div class="line-left"><span class="strong">Software Engineer</span> <span class="sep"> | </span> Kente Labs</div><div class="line-right"><span class="strong">Mar 2022 – Present</span></div></div>
+                <ul class="hollow"><li>Cut checkout API latency from 420ms to 90ms.</li><li>Recovered 11% of failed mobile-money collections.</li></ul>
+              </div>
+            </section>
+            <section class="cv-sec"><h2>Skills Summary</h2>
+              <ul class="skill-list"><li><span class="strong">Languages:</span> JavaScript, TypeScript, Python, SQL</li><li><span class="strong">Tools:</span> Git, PostgreSQL, Docker</li></ul>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how">
+      <p class="kicker">How it works</p>
+      <h2>Three steps, then a file you can send.</h2>
+      <div class="steps">
+        <article class="step"><p class="num">01</p><strong>Start from a sample</strong><p>The page is already filled, so you edit instead of staring at a blank form.</p></article>
+        <article class="step"><p class="num">02</p><strong>Ask for a sharper line</strong><p>The writing assistant rewrites a bullet or a summary on the server. Free accounts get five assists a day.</p></article>
+        <article class="step"><p class="num">03</p><strong>Unlock the download</strong><p>Pay with card or mobile money. The server checks the payment before it removes the watermark.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="templates">
+      <p class="kicker">Templates</p>
+      <h2>Six layouts, one CV.</h2>
+      <p class="muted" id="templateNote">Single column, label-aligned contact, hollow bullets. This is the one built to be parsed.</p>
+      <div class="gallery">
+        <button class="template-card" type="button" data-template="classic" aria-pressed="true"><div class="swatch classic"></div><strong>Classic ATS</strong><p class="muted">The default. Single column, real text.</p></button>
+        <button class="template-card" type="button" data-template="modern" aria-pressed="false"><div class="swatch modern"></div><strong>Modern two-column</strong><p class="muted">Sidebar for contact and skills.</p></button>
+        <button class="template-card" type="button" data-template="minimal" aria-pressed="false"><div class="swatch minimal"></div><strong>Minimal</strong><p class="muted">Quiet type, no rules.</p></button>
+        <button class="template-card" type="button" data-template="executive" aria-pressed="false"><div class="swatch executive"></div><strong>Executive</strong><p class="muted">Serif, centered, a brass rule.</p></button>
+        <button class="template-card" type="button" data-template="creative" aria-pressed="false"><div class="swatch creative"></div><strong>Creative</strong><p class="muted">Accent color and an optional photo.</p></button>
+        <button class="template-card" type="button" data-template="compact" aria-pressed="false"><div class="swatch compact"></div><strong>Compact</strong><p class="muted">Dense enough for one page.</p></button>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <p class="kicker">What you get</p>
+      <h2>Built for the moment someone opens the file.</h2>
+      <div class="feature-grid">
+        <article class="feature"><h3>Live preview</h3><p>The right-hand page is the CV. It updates as you type, including on a phone.</p></article>
+        <article class="feature"><h3>ATS review</h3><p>A score out of 100 with concrete notes: missing contact data, no metrics, vague verbs.</p></article>
+        <article class="feature"><h3>Job tailoring</h3><p>Paste a posting. See which words you already use, and which ones are missing.</p></article>
+        <article class="feature"><h3>Version history</h3><p>Autosave keeps earlier copies. Restore one if a rewrite goes too far.</p></article>
+        <article class="feature"><h3>Import</h3><p>Upload a PDF or DOCX, or paste a profile, and review the fields before you keep them.</p></article>
+        <article class="feature"><h3>Public link</h3><p>Optional share URL and QR code. The PDF download still requires payment.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pricing">
+      <p class="kicker">Pricing</p>
+      <h2>Free to write. Pay to download.</h2>
+      <p class="muted">Prices load from the server, so an admin change shows up here. Amounts below are the defaults.</p>
+      <div class="price-grid">
+        <table class="compare card" style="padding:12px">
+          <thead><tr><th></th><th>Free</th><th>Single</th><th>Pro</th></tr></thead>
+          <tbody>
+            <tr><th>Build and preview</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th>AI assists / day</th><td>5</td><td>25</td><td>80–150</td></tr>
+            <tr><th>Watermark</th><td>On the preview</td><td>Off for one CV</td><td>Off</td></tr>
+            <tr><th>PDF and DOCX</th><td>—</td><td>One CV</td><td>All your CVs</td></tr>
+            <tr><th>Cover letter</th><td>—</td><td>—</td><td>Included</td></tr>
+          </tbody>
+        </table>
+        <article class="price"><h3>Single CV</h3><p class="amount" data-plan-price="single">GH₵49</p><p>Unlock one CV. Yours to keep.</p><a class="btn" href="/register?next=/checkout?plan=single">Buy one download</a></article>
+        <article class="price"><h3>Pro monthly</h3><p class="amount" data-plan-price="monthly">GH₵79</p><p>Every template, higher AI limit, cover letters.</p><a class="btn secondary" href="/register?next=/checkout?plan=monthly">Go monthly</a></article>
+        <article class="price featured"><h3>Pro annual</h3><p class="amount" data-plan-price="annual">GH₵499</p><p>A year of Pro. Best if you will revise more than once.</p><a class="btn" href="/register?next=/checkout?plan=annual">Go annual</a></article>
+      </div>
+      <p class="muted">7-day money-back guarantee. Secure checkout. Mobile money supported on Paystack.</p>
+    </section>
+
+    <section class="wrap section">
+      <p class="kicker">Notes from early readers</p>
+      <h2>Placeholder testimonials — replace these with real ones.</h2>
+      <div class="quotes">
+        <blockquote class="quote"><p>“I stopped fighting the template and just fixed the bullets that had no numbers.”</p><footer>— Product designer, Accra</footer></blockquote>
+        <blockquote class="quote"><p>“The Classic layout pasted cleanly into the company portal. That was the test.”</p><footer>— Graduate engineer</footer></blockquote>
+        <blockquote class="quote"><p>“Paying once for a file I can edit later is the part I wanted.”</p><footer>— Operations lead</footer></blockquote>
+      </div>
+    </section>
+
+    <section class="wrap section" id="faq">
+      <p class="kicker">FAQ</p>
+      <h2>Short answers.</h2>
+      <details><summary>Will an ATS read it?</summary><p>The Classic template is a single column of real text with standard headings. It is not a screenshot. Two-column and photo templates are optional and less ideal for strict parsers.</p></details>
+      <details><summary>Can I write for free?</summary><p>Yes. Building, preview, and five AI assists a day are free. The preview carries a watermark. The clean PDF and DOCX are created only after the server confirms payment.</p></details>
+      <details><summary>Which payments work?</summary><p>Paystack, including cards and mobile money. Stripe can be switched on with environment variables if you sell in a Stripe currency.</p></details>
+      <details><summary>What if I want a refund?</summary><p>Request it from the billing page within 7 days. An admin approves it and the unlock is revoked.</p></details>
+      <details><summary>Do you store my CV on someone else’s AI?</summary><p>Only if you configure an API key. Without one, writing help runs locally and does not invent employers or metrics.</p></details>
+    </section>
+
+    <section class="wrap section">
+      <div class="cta-band">
+        <div>
+          <h2>Open the sample and start deleting what isn’t you.</h2>
+          <p>It takes less time than a blank page.</p>
+        </div>
+        <a class="btn" href="/register" style="background:#fff;color:#1b5e42">Create a free account</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <span>CVForge</span>
+    <span><a href="/api/docs">API docs</a> · <a href="/login">Sign in</a></span>
+  </footer>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

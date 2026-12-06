@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — CVForge</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="/dashboard"><span class="brand-mark">CV</span> CVForge</a>
+    <nav class="nav">
+      <a href="/billing">Billing</a>
+      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
+      <button class="btn secondary small" type="button" data-logout>Log out</button>
+    </nav>
+  </header>
+  <main class="page">
+    <h1>Checkout</h1>
+    <p class="muted">You’ll be sent to the payment page. We unlock the CV only after the provider confirms the charge. 7-day money-back guarantee.</p>
+    <div class="card" style="padding:16px;max-width:520px">
+      <label class="field"><span>Plan</span><select id="plan"></select></label>
+      <div id="cvField"><label class="field"><span>CV to unlock</span><select id="cvId"></select></label></div>
+      <label class="field"><span>Coupon</span><input id="coupon" type="text" placeholder="WELCOME20"></label>
+      <button class="btn secondary" id="couponBtn" type="button">Apply coupon</button>
+      <p id="total"></p>
+      <button class="btn" id="payBtn" type="button">Continue to payment</button>
+    </div>
+  </main>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/checkout.js"></script>
+</body>
+</html>

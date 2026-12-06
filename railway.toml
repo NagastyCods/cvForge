@@ -1,0 +1,14 @@
+# Railway reads this during deploy. The Dockerfile supplies Chromium and
+# the start command. Health checks hit /health only after Mongo is connected,
+# because the process does not listen until then.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+preDeployCommand = ["node server/scripts/seed.js"]

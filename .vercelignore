@@ -1,0 +1,6 @@
+logs
+server/uploads
+server/tests
+.git
+.cursor
+**/*.md
