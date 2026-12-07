@@ -40,6 +40,9 @@ export function presentUser(user) {
 }
 
 export function devLink(pathAndQuery) {
-  if (config.isProd) return undefined;
+  // Production hides the link once a mailbox is configured. Until then the
+  // message is only written to the log, so the person who just signed up
+  // still needs a way to open it.
+  if (config.isProd && config.smtp.host) return undefined;
   return `${config.appUrl}${pathAndQuery}`;
 }

@@ -26,6 +26,8 @@ RUN mkdir -p logs server/uploads/photos \
 
 USER appuser
 
-EXPOSE 3000
+# Do not EXPOSE a fixed port. Railway injects PORT and routes the public
+# domain to that value. An EXPOSE 3000 pins the domain to 3000 and the
+# proxy then reports "Application failed to respond".
 
 CMD ["node", "server/src/server.js"]

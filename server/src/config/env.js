@@ -29,8 +29,11 @@ if (isProd && (WEAK.has(accessSecret) || WEAK.has(refreshSecret) || accessSecret
 }
 
 const paymentsMode = process.env.PAYMENTS_MODE || (process.env.PAYSTACK_SECRET_KEY || process.env.STRIPE_SECRET_KEY ? 'live' : 'mock');
+if (isProd && !process.env.MONGODB_URI) {
+  throw new Error('Missing MONGODB_URI. Add the Atlas connection string in the host’s variables and redeploy.');
+}
 if (isProd && paymentsMode === 'mock') {
-  throw new Error('PAYMENTS_MODE=mock is not allowed in production');
+  throw new Error('PAYMENTS_MODE=mock is not allowed in production. Set PAYMENTS_MODE=live and the Paystack keys, then redeploy. Do not set PORT; the host assigns it.');
 }
 
 const config = {

@@ -173,6 +173,12 @@ The Docker image installs Debian Chromium and runs as a non-root user. Give the 
 6. Sign in as the admin and change that password. Paystack webhook: `https://YOUR_DOMAIN/api/v1/payments/webhook`.
 7. When you attach a custom domain, change `APP_URL` and `CLIENT_ORIGIN` to that origin and redeploy.
 
+If the public URL shows **Application failed to respond**:
+
+- Delete a `PORT` variable if you added one. Railway sets `PORT` itself.
+- Open the generated domain in the service settings. If its target port is `3000`, clear that custom port and redeploy. The app listens on the injected `PORT`, on `0.0.0.0`.
+- Open the deploy logs. A missing `MONGODB_URI`, or `PAYMENTS_MODE` left on `mock`, stops the process before it can accept connections.
+
 ### Render with Docker
 
 1. Create a MongoDB Atlas cluster and allow the host’s IP (or `0.0.0.0/0` if the platform uses dynamic egress).

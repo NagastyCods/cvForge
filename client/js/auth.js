@@ -42,7 +42,7 @@ form?.addEventListener('submit', async (event) => {
       if (result.data.devVerifyUrl) {
         const link = document.createElement('a');
         link.href = result.data.devVerifyUrl;
-        link.textContent = 'Development: verify this account now';
+        link.textContent = 'Open your confirmation link';
         status?.append(document.createElement('br'), link);
       }
       return;
@@ -53,7 +53,7 @@ form?.addEventListener('submit', async (event) => {
       if (result.data.devResetUrl) {
         const link = document.createElement('a');
         link.href = result.data.devResetUrl;
-        link.textContent = 'Development: open the reset link';
+        link.textContent = 'Open your password reset link';
         status?.append(document.createElement('br'), link);
       }
       return;

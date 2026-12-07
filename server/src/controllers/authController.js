@@ -71,11 +71,14 @@ export const register = asyncHandler(async (req, res) => {
     emailVerifyExpires: new Date(Date.now() + 24 * 60 * 60 * 1000),
   });
   sendVerification(user, token).catch(() => {});
+  const devVerifyUrl = devLink(`/verify-email?token=${token}`);
   res.status(201).json({
     success: true,
     data: {
-      message: 'Check your email to verify your account.',
-      devVerifyUrl: devLink(`/verify-email?token=${token}`),
+      message: devVerifyUrl
+        ? 'Email is not set up yet. Open the confirmation link to activate this account.'
+        : 'Check your email to verify your account.',
+      devVerifyUrl,
     },
   });
 });
