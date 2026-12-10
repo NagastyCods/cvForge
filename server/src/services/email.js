@@ -26,9 +26,10 @@ async function send({ to, subject, text, html }) {
   const tx = getTransport();
   if (!tx) {
     logger.info(`Email (not sent, no SMTP): ${subject} → ${to}\n${text}`);
-    return;
+    return false;
   }
   await tx.sendMail(message);
+  return true;
 }
 
 function shell(title, body) {

@@ -5,6 +5,7 @@ import { toast } from './toast.js';
 const page = document.body.dataset.page;
 const form = document.querySelector('form');
 const status = document.querySelector('#authStatus');
+const resendButton = document.querySelector('#resendVerification');
 
 function show(message) {
   if (status) status.textContent = message;
@@ -39,6 +40,7 @@ form?.addEventListener('submit', async (event) => {
       const result = await api('/auth/register', { method: 'POST', json: data });
       track('signup');
       show(result.data.message);
+      if (resendButton) resendButton.hidden = false;
       if (result.data.devVerifyUrl) {
         const link = document.createElement('a');
         link.href = result.data.devVerifyUrl;
@@ -63,6 +65,23 @@ form?.addEventListener('submit', async (event) => {
       await api('/auth/reset-password', { method: 'POST', json: data });
       show('Password updated. Redirecting to sign in…');
       setTimeout(() => { location.href = '/login'; }, 800);
+    }
+  } catch (err) {
+    toast(err.message, 'error');
+    show(err.message);
+  }
+});
+
+resendButton?.addEventListener('click', async () => {
+  const email = form?.querySelector('[name="email"]')?.value || '';
+  try {
+    const result = await api('/auth/resend-verification', { method: 'POST', json: { email } });
+    show(result.data.message);
+    if (result.data.devVerifyUrl && status) {
+      const link = document.createElement('a');
+      link.href = result.data.devVerifyUrl;
+      link.textContent = 'Open your confirmation link';
+      status.append(document.createElement('br'), link);
     }
   } catch (err) {
     toast(err.message, 'error');

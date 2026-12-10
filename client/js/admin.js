@@ -26,9 +26,9 @@ const panels = {
       <td>${row.name}<br><span class="muted">${row.email}</span></td>
       <td>${row.plan}</td>
       <td>${row.role}</td>
-      <td><button class="btn ghost small" data-suspend="${row.id}" data-next="${row.suspended ? 'false' : 'true'}">${row.suspended ? 'Unsuspend' : 'Suspend'}</button></td>
+      <td><button class="btn ghost small" data-suspend="${row.id}" data-next="${row.suspended ? 'false' : 'true'}"><i class="fa-solid ${row.suspended ? 'fa-user-check' : 'fa-user-slash'}" aria-hidden="true"></i>${row.suspended ? 'Unsuspend' : 'Suspend'}</button></td>
     </tr>`).join('');
-    return `<h2>Users</h2><table class="data"><tbody>${rows}</tbody></table>`;
+    return `<h2>Users</h2><div class="table-wrap"><table class="data"><tbody>${rows}</tbody></table></div>`;
   },
   async payments() {
     const { data } = await api('/admin/payments?limit=40');
@@ -36,9 +36,9 @@ const panels = {
       <td>${row.invoiceNumber}<br><span class="muted">${row.userEmail}</span></td>
       <td>${row.currency} ${row.amount}</td>
       <td>${row.status} / ${row.refund?.status || 'none'}</td>
-      <td>${row.refund?.status === 'requested' ? `<button class="btn small" data-refund="${row.id}" data-decision="approved">Approve</button> <button class="btn secondary small" data-refund="${row.id}" data-decision="rejected">Reject</button>` : ''}</td>
+      <td>${row.refund?.status === 'requested' ? `<button class="btn small" data-refund="${row.id}" data-decision="approved"><i class="fa-solid fa-check" aria-hidden="true"></i>Approve</button> <button class="btn secondary small" data-refund="${row.id}" data-decision="rejected"><i class="fa-solid fa-xmark" aria-hidden="true"></i>Reject</button>` : ''}</td>
     </tr>`).join('');
-    return `<h2>Payments</h2><table class="data"><tbody>${rows || '<tr><td>No payments</td></tr>'}</tbody></table>`;
+    return `<h2>Payments</h2><div class="table-wrap"><table class="data"><tbody>${rows || '<tr><td>No payments</td></tr>'}</tbody></table></div>`;
   },
   async coupons() {
     const { data } = await api('/admin/coupons');
@@ -48,7 +48,7 @@ const panels = {
         <label class="field"><span>Code</span><input name="code" type="text" required></label>
         <label class="field"><span>Percent off</span><input name="percentOff" type="number" min="1" max="100" required></label>
         <label class="field"><span>Max uses (0 = unlimited)</span><input name="maxUses" type="number" value="0"></label>
-        <button class="btn" type="submit">Save coupon</button>
+        <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save coupon</button>
       </form>`;
   },
   async pricing() {
@@ -57,16 +57,16 @@ const panels = {
     return `<h2>Pricing</h2>
       <label class="field"><span>Currency</span><input id="currency" type="text" value="${data.currency}" maxlength="3"></label>
       ${fields}
-      <button class="btn" id="savePricing" type="button">Save pricing</button>`;
+      <button class="btn" id="savePricing" type="button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save pricing</button>`;
   },
   async templates() {
     const { data } = await api('/admin/templates');
-    return `<h2>Templates</h2>` + data.map((row) => `<div class="row-actions" style="margin-bottom:8px"><strong>${row.name}</strong><button class="btn secondary small" data-template="${row.key}" data-enabled="${row.enabled ? 'false' : 'true'}">${row.enabled ? 'Disable' : 'Enable'}</button></div>`).join('');
+    return `<h2>Templates</h2>` + data.map((row) => `<div class="row-actions" style="margin-bottom:8px"><strong>${row.name}</strong><button class="btn secondary small" data-template="${row.key}" data-enabled="${row.enabled ? 'false' : 'true'}"><i class="fa-solid ${row.enabled ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>${row.enabled ? 'Disable' : 'Enable'}</button></div>`).join('');
   },
   async ai() {
     const { data, meta } = await api('/admin/ai-usage?limit=30');
     const rows = data.map((row) => `<tr><td>${row.action}</td><td>${row.email}</td><td>${row.provider}${row.fallback ? ' (fallback)' : ''}</td><td>${row.costUsd}</td></tr>`).join('');
-    return `<h2>AI usage</h2><p>Estimated cost $${(meta.totals?.cost || 0).toFixed(4)} across ${meta.totals?.calls || 0} calls.</p><table class="data"><tbody>${rows}</tbody></table>`;
+    return `<h2>AI usage</h2><p>Estimated cost $${(meta.totals?.cost || 0).toFixed(4)} across ${meta.totals?.calls || 0} calls.</p><div class="table-wrap"><table class="data"><tbody>${rows}</tbody></table></div>`;
   },
 };
 

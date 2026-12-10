@@ -20,7 +20,7 @@ document.querySelector('#plans').innerHTML = pricing.plans.filter((plan) => plan
     <h2 style="margin:0">${plan.name}</h2>
     <p class="amount" style="font-family:var(--serif);font-size:32px;margin:8px 0">${symbol}${plan.price}</p>
     <p class="muted">${plan.description}</p>
-    <a class="btn" href="/checkout?plan=${plan.id}">Choose ${plan.name}</a>
+    <a class="btn" href="/checkout?plan=${plan.id}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Choose ${plan.name}</a>
   </article>`).join('');
 
 const history = await api('/payments/history');
@@ -32,7 +32,7 @@ body.innerHTML = history.data.length ? history.data.map((row) => `
     <td>${row.currency} ${row.amount}</td>
     <td>${row.status}</td>
     <td>${row.refund?.status || 'none'}</td>
-    <td>${row.status === 'success' && row.refund?.status === 'none' ? `<button class="btn ghost small" data-refund="${row.id}" type="button">Request refund</button>` : ''}</td>
+    <td>${row.status === 'success' && row.refund?.status === 'none' ? `<button class="btn ghost small" data-refund="${row.id}" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Request refund</button>` : ''}</td>
   </tr>`).join('') : '<tr><td colspan="6">No payments yet.</td></tr>';
 
 body.addEventListener('click', async (event) => {

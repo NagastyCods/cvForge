@@ -40,6 +40,9 @@ async function paystackVerify(reference) {
   if (!response.ok || body.data?.status !== 'success') {
     throw new AppError('Payment was not successful', 402, 'PAYMENT_FAILED');
   }
+  if (body.data.reference && body.data.reference !== reference) {
+    throw new AppError('Payment reference mismatch', 400, 'PAYMENT_FAILED');
+  }
   return {
     amount: body.data.amount,
     currency: body.data.currency,

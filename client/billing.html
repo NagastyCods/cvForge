@@ -15,13 +15,14 @@
 <body>
   <header class="wrap topbar">
     <a class="brand" href="/dashboard"><span class="brand-mark">CV</span> CVForge</a>
-    <nav class="nav">
-      <a href="/dashboard">CVs</a>
-      <a href="/billing" aria-current="page">Billing</a>
-      <a href="/account">Account</a>
-      <a href="/admin" data-admin-only hidden>Admin</a>
-      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
-      <button class="btn secondary small" type="button" data-logout>Log out</button>
+    <button class="menu-btn" type="button" data-menu aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" aria-label="Account navigation">
+      <a href="/dashboard"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CVs</a>
+      <a href="/billing" aria-current="page"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Billing</a>
+      <a href="/account"><i class="fa-solid fa-user" aria-hidden="true"></i>Account</a>
+      <a href="/admin" data-admin-only hidden><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Admin</a>
+      <button class="btn ghost small" type="button" data-theme-toggle><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+      <button class="btn secondary small" type="button" data-logout><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Log out</button>
     </nav>
   </header>
   <main class="page">
@@ -30,10 +31,12 @@
     <p class="muted">7-day money-back guarantee. Checkout uses Paystack (cards and mobile money) unless the server is set to Stripe.</p>
     <div id="plans" class="feature-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
     <h2>Invoices</h2>
-    <table class="data">
-      <thead><tr><th>Invoice</th><th>Plan</th><th>Amount</th><th>Status</th><th>Refund</th><th></th></tr></thead>
-      <tbody id="invoices"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Invoice</th><th>Plan</th><th>Amount</th><th>Status</th><th>Refund</th><th></th></tr></thead>
+        <tbody id="invoices"></tbody>
+      </table>
+    </div>
   </main>
   <script type="module" src="/js/theme.js"></script>
   <script type="module" src="/js/billing.js"></script>

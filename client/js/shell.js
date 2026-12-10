@@ -36,6 +36,30 @@ export function bindLogout() {
   });
 }
 
-document.querySelector('[data-menu]')?.addEventListener('click', () => {
-  document.querySelector('.nav')?.classList.toggle('open');
+function closeMenus() {
+  document.querySelectorAll('[data-menu]').forEach((button) => {
+    const nav = button.closest('header')?.querySelector('.nav');
+    nav?.classList.remove('open');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Open menu');
+  });
+}
+
+document.querySelectorAll('[data-menu]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const nav = button.closest('header')?.querySelector('.nav');
+    if (!nav) return;
+    const isOpen = nav.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+});
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.site-header, .topbar')) closeMenus();
+  if (event.target.closest('.nav a, .nav button')) closeMenus();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenus();
 });

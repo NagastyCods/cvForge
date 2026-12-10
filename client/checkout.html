@@ -15,10 +15,11 @@
 <body>
   <header class="wrap topbar">
     <a class="brand" href="/dashboard"><span class="brand-mark">CV</span> CVForge</a>
-    <nav class="nav">
-      <a href="/billing">Billing</a>
-      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
-      <button class="btn secondary small" type="button" data-logout>Log out</button>
+    <button class="menu-btn" type="button" data-menu aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" aria-label="Account navigation">
+      <a href="/billing"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Billing</a>
+      <button class="btn ghost small" type="button" data-theme-toggle><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+      <button class="btn secondary small" type="button" data-logout><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Log out</button>
     </nav>
   </header>
   <main class="page">
@@ -28,9 +29,9 @@
       <label class="field"><span>Plan</span><select id="plan"></select></label>
       <div id="cvField"><label class="field"><span>CV to unlock</span><select id="cvId"></select></label></div>
       <label class="field"><span>Coupon</span><input id="coupon" type="text" placeholder="WELCOME20"></label>
-      <button class="btn secondary" id="couponBtn" type="button">Apply coupon</button>
+      <button class="btn secondary" id="couponBtn" type="button"><i class="fa-solid fa-ticket" aria-hidden="true"></i>Apply coupon</button>
       <p id="total"></p>
-      <button class="btn" id="payBtn" type="button">Continue to payment</button>
+      <button class="btn" id="payBtn" type="button"><i class="fa-solid fa-lock" aria-hidden="true"></i>Continue to payment</button>
     </div>
   </main>
   <script type="module" src="/js/theme.js"></script>

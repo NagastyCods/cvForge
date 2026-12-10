@@ -161,11 +161,11 @@ function cardChrome(section, index, title) {
   return `<header>
     <strong>${esc(title || 'Entry')}</strong>
     <span class="row-actions">
-      <button type="button" class="handle" draggable="true" data-drag="${section}" data-index="${index}" aria-label="Drag to reorder">↕</button>
-      <button type="button" class="btn ghost small" data-up="${section}" data-index="${index}">Up</button>
-      <button type="button" class="btn ghost small" data-down="${section}" data-index="${index}">Down</button>
-      <button type="button" class="btn ghost small" data-dup="${section}" data-index="${index}">Duplicate</button>
-      <button type="button" class="btn danger small" data-del="${section}" data-index="${index}">Remove</button>
+      <button type="button" class="handle" draggable="true" data-drag="${section}" data-index="${index}" aria-label="Drag to reorder"><i class="fa-solid fa-grip" aria-hidden="true"></i></button>
+      <button type="button" class="btn ghost small" data-up="${section}" data-index="${index}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>Up</button>
+      <button type="button" class="btn ghost small" data-down="${section}" data-index="${index}"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>Down</button>
+      <button type="button" class="btn ghost small" data-dup="${section}" data-index="${index}"><i class="fa-regular fa-copy" aria-hidden="true"></i>Duplicate</button>
+      <button type="button" class="btn danger small" data-del="${section}" data-index="${index}"><i class="fa-solid fa-trash" aria-hidden="true"></i>Remove</button>
     </span>
   </header>`;
 }
@@ -192,8 +192,8 @@ function renderSummary() {
     ${field('summary', 'Professional summary', doc.content.summary, 'textarea')}
     <div class="row-actions">
       <label>Tone <select id="tone">${['Professional', 'Confident', 'Concise', 'Creative'].map((tone) => `<option>${tone}</option>`).join('')}</select></label>
-      <button type="button" class="btn small" id="genSummary">Generate</button>
-      <button type="button" class="btn secondary small" id="regenSummary">3 variations</button>
+      <button type="button" class="btn small" id="genSummary"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Generate</button>
+      <button type="button" class="btn secondary small" id="regenSummary"><i class="fa-solid fa-shuffle" aria-hidden="true"></i>3 variations</button>
     </div>
     <div class="grid-2">
       ${field('personal.headline', 'Target role for the generator', doc.content.personal.headline)}
@@ -204,7 +204,7 @@ function renderSummary() {
 function listSection(key, title, inner) {
   const rows = doc.content[key] || [];
   const cards = rows.map((row, index) => `<article class="entry-card" data-card="${key}" data-index="${index}">${cardChrome(key, index, row.title || row.institution || row.category || title)}${inner(row, index)}</article>`).join('');
-  return `<h2>${esc(title)}</h2>${cards}<button type="button" class="btn secondary" data-add="${key}">Add ${esc(title.toLowerCase())}</button>`;
+  return `<h2>${esc(title)}</h2>${cards}<button type="button" class="btn secondary" data-add="${key}"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add ${esc(title.toLowerCase())}</button>`;
 }
 
 function renderEducation() {
@@ -230,7 +230,7 @@ function renderSkills() {
         <input data-tag="${index}" type="text" placeholder="Type a skill and press Enter" aria-label="Add skill">
       </div>
     </article>`).join('');
-  return `<h2>Skills</h2><p class="muted">Categories stay bold in the Classic template. Press Enter to add a tag.</p>${blocks}<button type="button" class="btn secondary" data-add="skills">Add category</button>`;
+  return `<h2>Skills</h2><p class="muted">Categories stay bold in the Classic template. Press Enter to add a tag.</p>${blocks}<button type="button" class="btn secondary" data-add="skills"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add category</button>`;
 }
 
 function roleCard(key, row, index) {
@@ -249,8 +249,8 @@ function roleCard(key, row, index) {
     ${field(`${key}.${index}.current`, 'Present', row.current, 'checkbox')}
     ${bulletsField(`${key}.${index}.bullets`, row.bullets)}
     <div class="row-actions">
-      <button type="button" class="btn small" data-improve="${key}" data-index="${index}">Improve bullets</button>
-      <button type="button" class="btn secondary small" data-from-notes="${key}" data-index="${index}">Generate from notes</button>
+      <button type="button" class="btn small" data-improve="${key}" data-index="${index}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Improve bullets</button>
+      <button type="button" class="btn secondary small" data-from-notes="${key}" data-index="${index}"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Generate from notes</button>
     </div>`;
 }
 
@@ -276,7 +276,7 @@ function renderExtra() {
   const blocks = (doc.content.customSections || []).map((section, sIndex) => `
     <article class="entry-card">
       <header><strong>${esc(section.title)}</strong>
-        <button type="button" class="btn danger small" data-del-section="${sIndex}">Remove section</button>
+        <button type="button" class="btn danger small" data-del-section="${sIndex}"><i class="fa-solid fa-trash" aria-hidden="true"></i>Remove section</button>
       </header>
       ${field(`customSections.${sIndex}.title`, 'Section title', section.title)}
       ${(section.entries || []).map((entry, eIndex) => `
@@ -285,15 +285,15 @@ function renderExtra() {
           ${field(`customSections.${sIndex}.entries.${eIndex}.subtitle`, 'Subtitle', entry.subtitle)}
           ${field(`customSections.${sIndex}.entries.${eIndex}.text`, 'Note', entry.text, 'textarea')}
           ${bulletsField(`customSections.${sIndex}.entries.${eIndex}.bullets`, entry.bullets)}
-          <button type="button" class="btn danger small" data-del-entry="${sIndex}:${eIndex}">Remove entry</button>
+          <button type="button" class="btn danger small" data-del-entry="${sIndex}:${eIndex}"><i class="fa-solid fa-trash" aria-hidden="true"></i>Remove entry</button>
         </div>`).join('')}
-      <button type="button" class="btn secondary small" data-add-entry="${sIndex}">Add entry</button>
+      <button type="button" class="btn secondary small" data-add-entry="${sIndex}"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add entry</button>
     </article>`).join('');
   const options = CUSTOM_SECTION_TYPES.map((type) => `<option value="${type.key}">${esc(type.title)}</option>`).join('');
   return `<h2>Optional sections</h2><p class="muted">Languages, awards, volunteering, publications, references — or a section of your own.</p>
     ${blocks}
     <label class="field"><span>Add a section</span><select id="customType">${options}</select></label>
-    <button type="button" class="btn" id="addCustom">Add section</button>`;
+    <button type="button" class="btn" id="addCustom"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add section</button>`;
 }
 
 function renderDesign() {
@@ -306,8 +306,8 @@ function renderDesign() {
   const rows = order.map((id, index) => `
     <div class="row-actions">
       <span>${esc(labels[id] || id)}</span>
-      <button type="button" class="btn ghost small" data-section-up="${index}">Up</button>
-      <button type="button" class="btn ghost small" data-section-down="${index}">Down</button>
+      <button type="button" class="btn ghost small" data-section-up="${index}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>Up</button>
+      <button type="button" class="btn ghost small" data-section-down="${index}"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>Down</button>
       <label><input type="checkbox" data-hide="${esc(id)}" ${doc.hiddenSections.includes(id) ? '' : 'checked'}> Show</label>
     </div>`).join('');
   const fonts = FONT_OPTIONS.map((font) => `<option value="${esc(font.id)}" ${doc.theme.font === font.id ? 'selected' : ''}>${esc(font.label)}</option>`).join('');
@@ -336,16 +336,16 @@ function renderAssist() {
     <p class="muted" data-ai-meter>${user.ai.remaining} AI assists left today</p>
     <label class="field"><span>Job description</span><textarea id="jobText" placeholder="Paste a posting"></textarea></label>
     <div class="row-actions">
-      <button type="button" class="btn small" id="tailorBtn">Tailor</button>
-      <button type="button" class="btn secondary small" id="atsBtn">ATS score</button>
-      <button type="button" class="btn secondary small" id="proofBtn">Proofread summary</button>
-      <button type="button" class="btn secondary small" id="letterBtn">Cover letter</button>
+      <button type="button" class="btn small" id="tailorBtn"><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Tailor</button>
+      <button type="button" class="btn secondary small" id="atsBtn"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>ATS score</button>
+      <button type="button" class="btn secondary small" id="proofBtn"><i class="fa-solid fa-spell-check" aria-hidden="true"></i>Proofread summary</button>
+      <button type="button" class="btn secondary small" id="letterBtn"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Cover letter</button>
     </div>
     <div id="assistOut"></div>
     <h3>Import</h3>
     <label class="field"><span>Existing CV (PDF or DOCX)</span><input type="file" id="importFile" accept=".pdf,.docx,application/pdf"></label>
     <label class="field"><span>Or paste LinkedIn / resume text</span><textarea id="importText"></textarea></label>
-    <button type="button" class="btn secondary" id="importTextBtn">Parse pasted text</button>`;
+    <button type="button" class="btn secondary" id="importTextBtn"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Parse pasted text</button>`;
 }
 
 const RENDERERS = {

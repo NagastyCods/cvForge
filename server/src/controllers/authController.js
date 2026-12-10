@@ -12,6 +12,7 @@ import {
 } from '../utils/tokens.js';
 import { sendAlreadyRegistered, sendPasswordReset, sendVerification } from '../services/email.js';
 import { presentUser, devLink } from '../services/users.js';
+import { logger } from '../utils/logger.js';
 
 function ttlMs(ttl, fallback) {
   const match = /^(\d+)([dhm])$/.exec(ttl || '');
@@ -55,7 +56,9 @@ export const register = asyncHandler(async (req, res) => {
   const email = req.body.email.toLowerCase();
   const existing = await User.findOne({ email });
   if (existing) {
-    sendAlreadyRegistered(email).catch(() => {});
+    sendAlreadyRegistered(email).catch((err) => {
+      logger.error('Existing-account email delivery failed', { message: err.message });
+    });
     res.status(200).json({
       success: true,
       data: { message: 'If that email can be used, we sent a verification link.' },
@@ -70,14 +73,22 @@ export const register = asyncHandler(async (req, res) => {
     emailVerifyTokenHash: sha256(token),
     emailVerifyExpires: new Date(Date.now() + 24 * 60 * 60 * 1000),
   });
-  sendVerification(user, token).catch(() => {});
-  const devVerifyUrl = devLink(`/verify-email?token=${token}`);
+  let emailSent = false;
+  try {
+    emailSent = await sendVerification(user, token);
+  } catch (err) {
+    logger.error('Verification email delivery failed', { message: err.message });
+  }
+  const devVerifyUrl = emailSent ? undefined : devLink(`/verify-email?token=${token}`);
   res.status(201).json({
     success: true,
     data: {
-      message: devVerifyUrl
-        ? 'Email is not set up yet. Open the confirmation link to activate this account.'
-        : 'Check your email to verify your account.',
+      message: emailSent
+        ? 'Check your email to verify your account.'
+        : devVerifyUrl
+          ? 'Email delivery is not configured. Open this confirmation link to activate your account.'
+          : 'Your account was created, but the confirmation email could not be sent. Check the mail server settings or try resending.',
+      emailSent,
       devVerifyUrl,
     },
   });
@@ -98,18 +109,27 @@ export const verifyEmail = asyncHandler(async (req, res) => {
 
 export const resendVerification = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email: req.body.email.toLowerCase() }).select('+emailVerifyTokenHash');
+  let devVerifyUrl;
   if (user && !user.emailVerified) {
     const token = randomToken();
     user.emailVerifyTokenHash = sha256(token);
     user.emailVerifyExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
     await user.save();
-    sendVerification(user, token).catch(() => {});
+    try {
+      const emailSent = await sendVerification(user, token);
+      if (!emailSent) devVerifyUrl = devLink(`/verify-email?token=${token}`);
+    } catch (err) {
+      logger.error('Verification email resend failed', { message: err.message });
+      throw new AppError('Could not send the confirmation email. Check the mail server settings and try again.', 503, 'EMAIL_DELIVERY');
+    }
   }
   res.json({
     success: true,
     data: {
-      message: 'If an unverified account exists, we sent a new link.',
-      devVerifyUrl: !config.isProd && user && !user.emailVerified ? undefined : undefined,
+      message: devVerifyUrl
+        ? 'Email delivery is not configured. Open this confirmation link to activate your account.'
+        : 'If an unverified account exists, we sent a new link.',
+      devVerifyUrl,
     },
   });
 });

@@ -16,11 +16,11 @@ function card(cv) {
     <div class="meter" aria-hidden="true"><span style="width:${cv.completeness}%"></span></div>
     <p class="muted" style="margin:0">${cv.entitled ? 'Unlocked' : 'Preview watermark'}</p>
     <div class="row-actions">
-      <a class="btn small" href="/builder?id=${cv.id}">Edit</a>
-      <button type="button" class="btn secondary small" data-rename>Rename</button>
-      <button type="button" class="btn secondary small" data-copy>Duplicate</button>
-      <button type="button" class="btn secondary small" data-share>Share</button>
-      <button type="button" class="btn danger small" data-delete>Delete</button>
+      <a class="btn small" href="/builder?id=${cv.id}"><i class="fa-solid fa-pen" aria-hidden="true"></i>Edit</a>
+      <button type="button" class="btn secondary small" data-rename><i class="fa-solid fa-i-cursor" aria-hidden="true"></i>Rename</button>
+      <button type="button" class="btn secondary small" data-copy><i class="fa-regular fa-copy" aria-hidden="true"></i>Duplicate</button>
+      <button type="button" class="btn secondary small" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>Share</button>
+      <button type="button" class="btn danger small" data-delete><i class="fa-solid fa-trash" aria-hidden="true"></i>Delete</button>
     </div>`;
   el.querySelector('h2').textContent = cv.title;
   el.querySelector('[data-rename]').onclick = () => rename(cv);
@@ -35,7 +35,7 @@ async function load() {
   const { data } = await api('/cvs');
   grid.innerHTML = '';
   if (!data.length) {
-    grid.innerHTML = `<div class="card empty"><h2>No CVs yet</h2><p class="muted">Start from the sample. You can replace every line.</p><button class="btn" id="emptyCreate" type="button">Create a CV</button></div>`;
+    grid.innerHTML = `<div class="card empty"><h2>No CVs yet</h2><p class="muted">Start from the sample. You can replace every line.</p><button class="btn" id="emptyCreate" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a CV</button></div>`;
     document.querySelector('#emptyCreate').onclick = create;
     return;
   }
@@ -52,7 +52,7 @@ async function create() {
 }
 
 function rename(cv) {
-  openModal('Rename CV', `<label class="field"><span>Title</span><input id="renameInput" type="text" value=""></label><button class="btn" id="renameSave" type="button">Save</button>`, (root) => {
+  openModal('Rename CV', `<label class="field"><span>Title</span><input id="renameInput" type="text" value=""></label><button class="btn" id="renameSave" type="button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save</button>`, (root) => {
     const input = root.querySelector('#renameInput');
     input.value = cv.title;
     root.querySelector('#renameSave').onclick = async () => {
@@ -80,7 +80,7 @@ function share(cv) {
   openModal('Public link', `
     <label class="field"><span><input type="checkbox" id="pub"> Public link on</span></label>
     <label class="field"><span>Link name</span><input id="slug" type="text" placeholder="ama-mensah"></label>
-    <button class="btn" id="saveShare" type="button">Save</button>
+    <button class="btn" id="saveShare" type="button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save</button>
     <p id="shareUrl" class="muted"></p>`, (root) => {
     root.querySelector('#pub').checked = cv.isPublic;
     root.querySelector('#slug').value = cv.slug || '';
@@ -107,7 +107,7 @@ function share(cv) {
 }
 
 function remove(cv) {
-  openModal('Delete this CV?', `<p>This removes “${cv.title.replace(/[&<>]/g, '')}” and its version history.</p><button class="btn danger" id="confirmDelete" type="button">Delete</button>`, (root) => {
+  openModal('Delete this CV?', `<p>This removes “${cv.title.replace(/[&<>]/g, '')}” and its version history.</p><button class="btn danger" id="confirmDelete" type="button"><i class="fa-solid fa-trash" aria-hidden="true"></i>Delete</button>`, (root) => {
     root.querySelector('#confirmDelete').onclick = async () => {
       await api(`/cvs/${cv.id}`, { method: 'DELETE' });
       location.reload();

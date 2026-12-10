@@ -149,22 +149,37 @@ export const updateCv = asyncHandler(async (req, res) => {
     throw new AppError('This CV was updated somewhere else. Reload to keep the latest copy.', 409, 'CONFLICT');
   }
   const nextContent = req.body.content ? sanitizeCvContent(req.body.content) : cv.content;
+  const nextTemplateId = req.body.templateId
+    ? sanitizeTemplateId(req.body.templateId)
+    : cv.templateId;
+  const nextTheme = req.body.theme
+    ? sanitizeTheme({ ...cv.theme, ...req.body.theme })
+    : cv.theme;
+  const allowed = allowedSectionIds(nextContent);
+  const nextSectionOrder = req.body.sectionOrder
+    ? sanitizeIdList(req.body.sectionOrder, allowed)
+    : cv.sectionOrder;
+  const nextHiddenSections = req.body.hiddenSections
+    ? sanitizeIdList(req.body.hiddenSections, allowed)
+    : cv.hiddenSections;
   const changed = JSON.stringify(nextContent) !== JSON.stringify(cv.content)
-    || (req.body.templateId && req.body.templateId !== cv.templateId);
+    || nextTemplateId !== cv.templateId
+    || JSON.stringify(nextTheme) !== JSON.stringify(cv.theme)
+    || JSON.stringify(nextSectionOrder) !== JSON.stringify(cv.sectionOrder)
+    || JSON.stringify(nextHiddenSections) !== JSON.stringify(cv.hiddenSections);
   if (changed) pushVersion(cv);
 
   if (req.body.templateId) {
-    const templateId = sanitizeTemplateId(req.body.templateId);
+    const templateId = nextTemplateId;
     const template = await Template.findOne({ key: templateId });
     if (template && template.enabled === false) throw new AppError('That template is disabled', 400, 'TEMPLATE');
     cv.templateId = templateId;
   }
-  if (req.body.theme) cv.theme = sanitizeTheme({ ...cv.theme, ...req.body.theme });
+  if (req.body.theme) cv.theme = nextTheme;
   if (req.body.title) cv.title = String(req.body.title).trim().slice(0, 120);
   cv.content = nextContent;
-  const allowed = allowedSectionIds(nextContent);
-  if (req.body.sectionOrder) cv.sectionOrder = sanitizeIdList(req.body.sectionOrder, allowed);
-  if (req.body.hiddenSections) cv.hiddenSections = sanitizeIdList(req.body.hiddenSections, allowed);
+  if (req.body.sectionOrder) cv.sectionOrder = nextSectionOrder;
+  if (req.body.hiddenSections) cv.hiddenSections = nextHiddenSections;
   cv.completeness = completeness(nextContent).score;
   await cv.save();
   res.json({

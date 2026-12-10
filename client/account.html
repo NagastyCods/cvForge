@@ -15,13 +15,14 @@
 <body>
   <header class="wrap topbar">
     <a class="brand" href="/dashboard"><span class="brand-mark">CV</span> CVForge</a>
-    <nav class="nav">
-      <a href="/dashboard">CVs</a>
-      <a href="/billing">Billing</a>
-      <a href="/account" aria-current="page">Account</a>
-      <a href="/admin" data-admin-only hidden>Admin</a>
-      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
-      <button class="btn secondary small" type="button" data-logout>Log out</button>
+    <button class="menu-btn" type="button" data-menu aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" aria-label="Account navigation">
+      <a href="/dashboard"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CVs</a>
+      <a href="/billing"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Billing</a>
+      <a href="/account" aria-current="page"><i class="fa-solid fa-user" aria-hidden="true"></i>Account</a>
+      <a href="/admin" data-admin-only hidden><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Admin</a>
+      <button class="btn ghost small" type="button" data-theme-toggle><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+      <button class="btn secondary small" type="button" data-logout><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Log out</button>
     </nav>
   </header>
   <main class="page">
@@ -31,24 +32,24 @@
       <h2>Profile</h2>
       <label class="field"><span>Name</span><input id="name" type="text" autocomplete="name" required></label>
       <label class="field"><span>Email</span><input id="email" type="email" disabled></label>
-      <button class="btn" type="submit">Save name</button>
+      <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save name</button>
     </form>
     <form id="passwordForm" class="card" style="padding:16px;margin-bottom:16px">
       <h2>Password</h2>
       <label class="field"><span>Current password</span><input name="currentPassword" type="password" required></label>
       <label class="field"><span>New password</span><input name="newPassword" type="password" minlength="8" required></label>
-      <button class="btn" type="submit">Change password</button>
+      <button class="btn" type="submit"><i class="fa-solid fa-key" aria-hidden="true"></i>Change password</button>
     </form>
     <section class="card" style="padding:16px;margin-bottom:16px">
       <h2>Your data</h2>
       <p class="muted">Export is a JSON file of your account, CVs, and invoices. Deleting the account erases CVs and anonymizes invoices.</p>
-      <button class="btn secondary" id="exportBtn" type="button">Download my data</button>
+      <button class="btn secondary" id="exportBtn" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i>Download my data</button>
     </section>
     <form id="deleteForm" class="card" style="padding:16px">
       <h2>Delete account</h2>
       <label class="field"><span>Password</span><input name="password" type="password" required></label>
       <label class="field"><span>Type DELETE</span><input name="confirmation" type="text" required></label>
-      <button class="btn danger" type="submit">Delete account</button>
+      <button class="btn danger" type="submit"><i class="fa-solid fa-trash" aria-hidden="true"></i>Delete account</button>
     </form>
   </main>
   <script type="module" src="/js/theme.js"></script>

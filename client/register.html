@@ -21,9 +21,10 @@
       <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required minlength="2"></label>
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       <label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
-      <button class="btn" type="submit">Create account</button>
+      <button class="btn" type="submit"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Create account</button>
       <p id="authStatus" role="status"></p>
-      <p><a href="/login">Already have an account</a></p>
+      <button class="btn secondary" id="resendVerification" type="button" hidden><i class="fa-regular fa-envelope" aria-hidden="true"></i>Resend confirmation email</button>
+      <p><a href="/login"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>Already have an account</a></p>
     </form>
   </main>
   <script type="module" src="/js/theme.js"></script>

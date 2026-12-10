@@ -87,7 +87,7 @@ Seeded accounts (change these before any real deploy):
 
 Without `AI_API_KEY`, writing help stays on the server and only rewrites text you already provided. It does not call an external model and it does not invent employers or metrics.
 
-Without `SMTP_HOST`, emails are printed in the server log. In development, the register and reset responses also include a one-time link so you can click through without a mailbox.
+Confirmation and password-reset emails require a configured SMTP server. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, and `MAIL_FROM` in the deployment environment. For Gmail, use `smtp.gmail.com`, port `465`, `SMTP_SECURE=true`, and a Google App Password (not your account password). Without `SMTP_HOST`, messages are printed in the server log; local signup also displays a one-time verification link. Signup now reports failed delivery and offers a resend action instead of silently claiming the email was sent.
 
 Coupons from the seed: `WELCOME20` (20% off) and `LAUNCH50` (50% off the annual plan).
 
@@ -143,7 +143,8 @@ AI_MODEL=claude-sonnet-4-5
 
 ```
 SMTP_HOST=smtp.example.com
-SMTP_PORT=587
+SMTP_PORT=465
+SMTP_SECURE=true
 SMTP_USER=
 SMTP_PASS=
 MAIL_FROM="CVForge <no-reply@example.com>"

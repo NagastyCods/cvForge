@@ -19,7 +19,8 @@ function readCsrf() {
 
 export async function ensureCsrf() {
   if (!readCsrf()) {
-    await fetch('/api/v1/auth/csrf', { credentials: 'include' });
+    const response = await fetch('/api/v1/auth/csrf', { credentials: 'include' });
+    if (!response.ok) throw new ApiError(response.status, await response.json().catch(() => ({})));
   }
 }
 

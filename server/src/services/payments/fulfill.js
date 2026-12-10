@@ -52,12 +52,18 @@ export async function finalizePayment(reference, observed = {}) {
 
   if (observed.amount != null) {
     const expectedMinor = Math.round(payment.amount * 100);
-    if (Number(observed.amount) + 1 < expectedMinor) {
+    if (Number(observed.amount) !== expectedMinor) {
       payment.status = 'failed';
       payment.failureReason = 'amount_mismatch';
       await payment.save();
       return { ok: false, status: 400, message: 'Paid amount did not match the invoice' };
     }
+  }
+  if (observed.currency && String(observed.currency).toUpperCase() !== String(payment.currency).toUpperCase()) {
+    payment.status = 'failed';
+    payment.failureReason = 'currency_mismatch';
+    await payment.save();
+    return { ok: false, status: 400, message: 'Paid currency did not match the invoice' };
   }
 
   const updated = await Payment.findOneAndUpdate(

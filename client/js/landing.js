@@ -1,9 +1,6 @@
 /** Landing interactions: mobile nav, template notes, live prices. */
 import { api, track } from './api.js';
-
-document.querySelector('[data-menu]')?.addEventListener('click', () => {
-  document.querySelector('.nav')?.classList.toggle('open');
-});
+import './shell.js';
 
 const notes = {
   classic: 'Single column, label-aligned contact, hollow bullets. This is the one built to be parsed.',

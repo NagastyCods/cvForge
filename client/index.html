@@ -28,14 +28,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap site-header">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">CV</span> CVForge</a>
-    <button class="menu-btn" type="button" data-menu aria-label="Open menu">Menu</button>
-    <nav class="nav" aria-label="Primary">
-      <a href="#templates">Templates</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <button class="btn ghost small" type="button" data-theme-toggle>Dark</button>
-      <a href="/login">Sign in</a>
-      <a class="btn small" href="/register">Start free</a>
+    <button class="menu-btn" type="button" data-menu aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <a href="#templates"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Templates</a>
+      <a href="#pricing"><i class="fa-solid fa-tags" aria-hidden="true"></i>Pricing</a>
+      <a href="#faq"><i class="fa-regular fa-circle-question" aria-hidden="true"></i>FAQ</a>
+      <button class="btn ghost small" type="button" data-theme-toggle><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+      <a href="/login"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>Sign in</a>
+      <a class="btn small" href="/register"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Start free</a>
     </nav>
   </header>
   <main id="main">
@@ -45,8 +45,8 @@
         <h1>A CV that stays readable after the upload.</h1>
         <p class="lede">Write with a live A4 preview, switch among six templates without losing a line, and pay only when you want the clean PDF and Word file.</p>
         <div class="hero-actions">
-          <a class="btn" href="/register">Build your CV</a>
-          <a class="btn secondary" href="#how">See how it works</a>
+          <a class="btn" href="/register"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Build your CV</a>
+          <a class="btn secondary" href="#how"><i class="fa-regular fa-circle-play" aria-hidden="true"></i>See how it works</a>
         </div>
         <div class="trust-row">
           <span>7-day money-back guarantee</span>
@@ -124,16 +124,18 @@
       <h2>Free to write. Pay to download.</h2>
       <p class="muted">Prices load from the server, so an admin change shows up here. Amounts below are the defaults.</p>
       <div class="price-grid">
-        <table class="compare card" style="padding:12px">
-          <thead><tr><th></th><th>Free</th><th>Single</th><th>Pro</th></tr></thead>
-          <tbody>
-            <tr><th>Build and preview</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th>AI assists / day</th><td>5</td><td>25</td><td>80–150</td></tr>
-            <tr><th>Watermark</th><td>On the preview</td><td>Off for one CV</td><td>Off</td></tr>
-            <tr><th>PDF and DOCX</th><td>—</td><td>One CV</td><td>All your CVs</td></tr>
-            <tr><th>Cover letter</th><td>—</td><td>—</td><td>Included</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="compare card" style="padding:12px">
+            <thead><tr><th></th><th>Free</th><th>Single</th><th>Pro</th></tr></thead>
+            <tbody>
+              <tr><th>Build and preview</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th>AI assists / day</th><td>5</td><td>25</td><td>80–150</td></tr>
+              <tr><th>Watermark</th><td>On the preview</td><td>Off for one CV</td><td>Off</td></tr>
+              <tr><th>PDF and DOCX</th><td>—</td><td>One CV</td><td>All your CVs</td></tr>
+              <tr><th>Cover letter</th><td>—</td><td>—</td><td>Included</td></tr>
+            </tbody>
+          </table>
+        </div>
         <article class="price"><h3>Single CV</h3><p class="amount" data-plan-price="single">GH₵49</p><p>Unlock one CV. Yours to keep.</p><a class="btn" href="/register?next=/checkout?plan=single">Buy one download</a></article>
         <article class="price"><h3>Pro monthly</h3><p class="amount" data-plan-price="monthly">GH₵79</p><p>Every template, higher AI limit, cover letters.</p><a class="btn secondary" href="/register?next=/checkout?plan=monthly">Go monthly</a></article>
         <article class="price featured"><h3>Pro annual</h3><p class="amount" data-plan-price="annual">GH₵499</p><p>A year of Pro. Best if you will revise more than once.</p><a class="btn" href="/register?next=/checkout?plan=annual">Go annual</a></article>

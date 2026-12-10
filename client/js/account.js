@@ -1,5 +1,5 @@
 /** Profile, password, data export, and account deletion. */
-import { api } from './api.js';
+import { api, ensureCsrf } from './api.js';
 import { toast } from './toast.js';
 import { requireUser, bindLogout } from './shell.js';
 
@@ -37,18 +37,27 @@ document.querySelector('#passwordForm').addEventListener('submit', async (event)
 });
 
 document.querySelector('#exportBtn').onclick = async () => {
-  const response = await fetch('/api/v1/users/me/export', { credentials: 'include' });
-  if (response.status === 401) {
-    await api('/auth/refresh', { method: 'POST', json: {} });
+  try {
+    await ensureCsrf();
+    let response = await fetch('/api/v1/users/me/export', { credentials: 'include' });
+    if (response.status === 401) {
+      await api('/auth/refresh', { method: 'POST', json: {} });
+      response = await fetch('/api/v1/users/me/export', { credentials: 'include' });
+    }
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload.error?.message || 'Could not export account data');
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'cvforge-export.json';
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    toast(err.message, 'error');
   }
-  const again = response.ok ? response : await fetch('/api/v1/users/me/export', { credentials: 'include' });
-  const blob = await again.blob();
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'cvforge-export.json';
-  link.click();
-  URL.revokeObjectURL(url);
 };
 
 document.querySelector('#deleteForm').addEventListener('submit', async (event) => {
