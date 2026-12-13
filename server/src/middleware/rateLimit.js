@@ -25,6 +25,12 @@ export const authLimiter = limiter({
   message: 'Too many authentication attempts. Try again later.',
 });
 
+export const feedbackLimiter = limiter({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  message: 'Too many feedback submissions. Try again later.',
+});
+
 export const aiLimiter = limiter({
   windowMs: 60 * 60 * 1000,
   max: 40,

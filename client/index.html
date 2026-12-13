@@ -143,14 +143,31 @@
       <p class="muted">7-day money-back guarantee. Secure checkout. Mobile money supported on Paystack.</p>
     </section>
 
-    <section class="wrap section">
-      <p class="kicker">Notes from early readers</p>
-      <h2>Placeholder testimonials — replace these with real ones.</h2>
-      <div class="quotes">
-        <blockquote class="quote"><p>“I stopped fighting the template and just fixed the bullets that had no numbers.”</p><footer>— Product designer, Accra</footer></blockquote>
-        <blockquote class="quote"><p>“The Classic layout pasted cleanly into the company portal. That was the test.”</p><footer>— Graduate engineer</footer></blockquote>
-        <blockquote class="quote"><p>“Paying once for a file I can edit later is the part I wanted.”</p><footer>— Operations lead</footer></blockquote>
-      </div>
+    <section class="wrap section" id="feedback">
+      <p class="kicker">Help us improve</p>
+      <h2>What would make CVForge better for you?</h2>
+      <p class="muted">Share a private note with our team. Feedback is not published as a testimonial.</p>
+      <form class="card feedback-form" id="feedbackForm">
+        <div class="grid-2">
+          <label class="field"><span>Name (optional)</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+          <label class="field"><span>Email (optional, if you want a reply)</span><input name="email" type="email" maxlength="160" autocomplete="email"></label>
+        </div>
+        <label class="field"><span>How was your experience?</span>
+          <select name="rating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Good</option>
+            <option value="3">3 — Okay</option>
+            <option value="2">2 — Not great</option>
+            <option value="1">1 — Poor</option>
+          </select>
+        </label>
+        <label class="field"><span>Your feedback</span><textarea name="message" minlength="10" maxlength="2000" required placeholder="What worked well, or what should we improve?"></textarea></label>
+        <div class="row-actions">
+          <button class="btn" type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i>Send feedback</button>
+          <p id="feedbackStatus" class="muted" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
 
     <section class="wrap section" id="faq">
@@ -159,8 +176,17 @@
       <details><summary>Will an ATS read it?</summary><p>The Classic template is a single column of real text with standard headings. It is not a screenshot. Two-column and photo templates are optional and less ideal for strict parsers.</p></details>
       <details><summary>Can I write for free?</summary><p>Yes. Building, preview, and five AI assists a day are free. The preview carries a watermark. The clean PDF and DOCX are created only after the server confirms payment.</p></details>
       <details><summary>Which payments work?</summary><p>Paystack, including cards and mobile money. Stripe can be switched on with environment variables if you sell in a Stripe currency.</p></details>
-      <details><summary>What if I want a refund?</summary><p>Request it from the billing page within 7 days. An admin approves it and the unlock is revoked.</p></details>
-      <details><summary>Do you store my CV on someone else’s AI?</summary><p>Only if you configure an API key. Without one, writing help runs locally and does not invent employers or metrics.</p></details>
+      <details><summary>What if I want a refund?</summary><p>Request it from the billing page within 7 days. An admin reviews the request and updates the payment status.</p></details>
+      <details><summary>When does an AI provider process my text?</summary><p>If an AI provider is configured, text and CV context included in an AI request are sent from our server to that provider to produce the result. If no provider is configured, the app uses its built-in fallback. Check our <a href="/privacy">Privacy Policy</a> and the provider’s terms before submitting sensitive information.</p></details>
+      <details><summary>Can I export or delete my data?</summary><p>Use Account settings to export your data or request account deletion. Some payment records are retained in anonymized form for accounting.</p></details>
+      <details><summary>How can I send feedback?</summary><p>Use the private feedback form on this page. Your message is reviewed by the CVForge team and is not published publicly.</p></details>
+    </section>
+
+    <section class="wrap section" id="about-preview">
+      <p class="kicker">About CVForge</p>
+      <h2>A practical workspace for building and refining your CV.</h2>
+      <p class="muted">CVForge brings together editable templates, a live preview, optional writing assistance, and downloadable files. Learn more on our <a href="/about">About page</a>.</p>
+      <p><a class="btn secondary" href="/about"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>About CVForge</a></p>
     </section>
 
     <section class="wrap section">
@@ -175,7 +201,14 @@
   </main>
   <footer class="wrap site-footer">
     <span>CVForge</span>
-    <span><a href="/api/docs">API docs</a> · <a href="/login">Sign in</a></span>
+    <nav aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/api/docs">API docs</a>
+      <a href="/login">Sign in</a>
+    </nav>
   </footer>
   <script type="module" src="/js/theme.js"></script>
   <script type="module" src="/js/landing.js"></script>

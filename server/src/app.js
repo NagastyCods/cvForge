@@ -83,6 +83,9 @@ app.use(express.static(clientDir, { maxAge: config.isProd ? '1h' : 0, index: fal
 
 const pages = {
   '/': 'index.html',
+  '/about': 'about.html',
+  '/terms': 'terms.html',
+  '/privacy': 'privacy.html',
   '/login': 'login.html',
   '/register': 'register.html',
   '/forgot-password': 'forgot-password.html',

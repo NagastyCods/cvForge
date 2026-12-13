@@ -2,7 +2,7 @@
  * API v1 route table.
  */
 import { Router } from 'express';
-import { authLimiter, aiLimiter } from '../middleware/rateLimit.js';
+import { authLimiter, aiLimiter, feedbackLimiter } from '../middleware/rateLimit.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { photoUpload, fileUpload } from '../middleware/upload.js';
@@ -19,6 +19,7 @@ import * as users from '../controllers/userController.js';
 import * as admin from '../controllers/adminController.js';
 import * as pub from '../controllers/publicController.js';
 import * as analytics from '../controllers/analyticsController.js';
+import * as feedback from '../controllers/feedbackController.js';
 import { issueCsrf } from '../middleware/csrf.js';
 
 const router = Router();
@@ -86,8 +87,11 @@ router.get('/public/:slug', pub.publicCv);
 router.get('/public/:slug/photo', pub.publicPhoto);
 
 router.post('/analytics', analytics.track);
+router.post('/feedback', feedbackLimiter, feedback.submit);
 
 router.get('/admin/stats', requireAuth, requireAdmin, admin.stats);
+router.get('/admin/feedback', requireAuth, requireAdmin, feedback.list);
+router.patch('/admin/feedback/:id', requireAuth, requireAdmin, feedback.updateStatus);
 router.get('/admin/users', requireAuth, requireAdmin, admin.listUsers);
 router.patch('/admin/users/:id', requireAuth, requireAdmin, admin.updateUser);
 router.get('/admin/payments', requireAuth, requireAdmin, admin.listPayments);

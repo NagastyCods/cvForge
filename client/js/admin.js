@@ -2,12 +2,14 @@
 import { api } from './api.js';
 import { toast } from './toast.js';
 import { requireUser, bindLogout } from './shell.js';
+import { esc } from '/shared/templates/helpers.js';
 
 bindLogout();
 const user = await requireUser({ admin: true });
 if (!user) throw new Error('redirect');
 
 const root = document.querySelector('#adminMain');
+let feedbackPage = 1;
 const panels = {
   async overview() {
     const { data } = await api('/admin/stats');
@@ -68,6 +70,31 @@ const panels = {
     const rows = data.map((row) => `<tr><td>${row.action}</td><td>${row.email}</td><td>${row.provider}${row.fallback ? ' (fallback)' : ''}</td><td>${row.costUsd}</td></tr>`).join('');
     return `<h2>AI usage</h2><p>Estimated cost $${(meta.totals?.cost || 0).toFixed(4)} across ${meta.totals?.calls || 0} calls.</p><div class="table-wrap"><table class="data"><tbody>${rows}</tbody></table></div>`;
   },
+  async feedback() {
+    const { data, meta } = await api(`/admin/feedback?limit=50&page=${feedbackPage}`);
+    const rows = data.map((row) => `
+      <article class="card feedback-item">
+        <div class="feedback-item-head">
+          <div>
+            <strong>${esc(row.name || 'Anonymous')}</strong>
+            ${row.email ? `<a href="mailto:${esc(row.email)}">${esc(row.email)}</a>` : ''}
+          </div>
+          <span class="badge">${esc(row.status)}</span>
+        </div>
+        <p class="muted">${esc(new Date(row.createdAt).toLocaleString())} · ${row.rating}/5</p>
+        <p class="feedback-message">${esc(row.message)}</p>
+        <div class="row-actions">
+          ${row.status === 'new' ? `<button class="btn secondary small" data-feedback="${esc(row.id)}" data-status="reviewed"><i class="fa-solid fa-check" aria-hidden="true"></i>Mark reviewed</button>` : ''}
+          ${row.status !== 'archived' ? `<button class="btn ghost small" data-feedback="${esc(row.id)}" data-status="archived"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>Archive</button>` : ''}
+        </div>
+      </article>`).join('');
+    const pagination = meta.pages > 1 ? `<div class="row-actions">
+      <button class="btn secondary small" data-feedback-page="previous" ${meta.page <= 1 ? 'disabled' : ''}>Previous</button>
+      <span class="muted">Page ${meta.page} of ${meta.pages}</span>
+      <button class="btn secondary small" data-feedback-page="next" ${meta.page >= meta.pages ? 'disabled' : ''}>Next</button>
+    </div>` : '';
+    return `<h2>Customer feedback</h2><p class="muted">Private messages submitted from the public feedback form.</p>${rows || '<p class="muted">No feedback submitted yet.</p>'}${pagination}`;
+  },
 };
 
 async function show(name) {
@@ -88,6 +115,25 @@ document.querySelector('.admin-nav').addEventListener('click', (event) => {
 });
 
 root.addEventListener('click', async (event) => {
+  const feedbackPageButton = event.target.closest('[data-feedback-page]');
+  if (feedbackPageButton && !feedbackPageButton.disabled) {
+    feedbackPage += feedbackPageButton.dataset.feedbackPage === 'next' ? 1 : -1;
+    show('feedback');
+    return;
+  }
+  const feedback = event.target.closest('[data-feedback]');
+  if (feedback) {
+    try {
+      await api(`/admin/feedback/${feedback.dataset.feedback}`, {
+        method: 'PATCH',
+        json: { status: feedback.dataset.status },
+      });
+      show('feedback');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+    return;
+  }
   const suspend = event.target.closest('[data-suspend]');
   if (suspend) {
     await api(`/admin/users/${suspend.dataset.suspend}`, { method: 'PATCH', json: { suspended: suspend.dataset.next === 'true' } });

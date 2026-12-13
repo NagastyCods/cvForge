@@ -11,7 +11,7 @@ export const openapi = {
   },
   servers: [{ url: '/api/v1' }],
   tags: [
-    { name: 'Auth' }, { name: 'CVs' }, { name: 'AI' }, { name: 'Payments' }, { name: 'Download' }, { name: 'Admin' },
+    { name: 'Auth' }, { name: 'CVs' }, { name: 'AI' }, { name: 'Payments' }, { name: 'Download' }, { name: 'Feedback' }, { name: 'Admin' },
   ],
   components: {
     securitySchemes: {
@@ -51,8 +51,11 @@ export const openapi = {
     '/payments/pricing': { get: { tags: ['Payments'], summary: 'Public price list', responses: { 200: { description: 'Plans' } } } },
     '/payments/checkout': { post: { tags: ['Payments'], security: [{ cookieAuth: [] }], summary: 'Start Paystack or Stripe checkout', responses: { 200: { description: 'authorizationUrl' } } } },
     '/payments/webhook': { post: { tags: ['Payments'], summary: 'Signed provider webhook', responses: { 200: { description: 'Received' } } } },
+    '/feedback': { post: { tags: ['Feedback'], summary: 'Submit private customer feedback', responses: { 201: { description: 'Feedback received' }, 422: { description: 'Invalid feedback' } } } },
     '/payments/verify': { post: { tags: ['Payments'], security: [{ cookieAuth: [] }], summary: 'Confirm a returned payment', responses: { 200: { description: 'Unlocked' } } } },
     '/download/{cvId}': { post: { tags: ['Download'], security: [{ cookieAuth: [] }], summary: 'Mint a 10-minute download URL after an entitlement check', responses: { 200: { description: 'URL' }, 402: { description: 'Payment required' } } } },
     '/admin/stats': { get: { tags: ['Admin'], security: [{ cookieAuth: [] }], summary: 'Revenue, users, template usage', responses: { 200: { description: 'Stats' } } } },
+    '/admin/feedback': { get: { tags: ['Admin'], security: [{ cookieAuth: [] }], summary: 'List customer feedback', responses: { 200: { description: 'Feedback page' } } } },
+    '/admin/feedback/{id}': { patch: { tags: ['Admin'], security: [{ cookieAuth: [] }], summary: 'Update feedback status', parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], responses: { 200: { description: 'Status updated' } } } },
   },
 };

@@ -2,6 +2,33 @@
 import { api, track } from './api.js';
 import './shell.js';
 
+const feedbackForm = document.querySelector('#feedbackForm');
+feedbackForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = new FormData(feedbackForm);
+  const status = document.querySelector('#feedbackStatus');
+  const submitButton = feedbackForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  if (status) status.textContent = 'Sending…';
+  try {
+    await api('/feedback', {
+      method: 'POST',
+      json: {
+        name: form.get('name'),
+        email: form.get('email'),
+        rating: Number(form.get('rating')),
+        message: form.get('message'),
+      },
+    });
+    feedbackForm.reset();
+    if (status) status.textContent = 'Thanks — your feedback was sent privately to our team.';
+  } catch (err) {
+    if (status) status.textContent = err.message;
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
 const notes = {
   classic: 'Single column, label-aligned contact, hollow bullets. This is the one built to be parsed.',
   modern: 'A sidebar for contact and skills. Still real text, with room for a photo.',
